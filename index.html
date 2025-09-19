@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Рулетка — Высшая Школа Наеба</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div style="display:flex;align-items:center;gap:10px">
+      <img src="icon.svg" alt="Высшая Школа Наеба" width="28" height="28"/>
+      <h1>Рулетка — Высшая Школа Наеба</h1>
+    </div>
+  </header>
+
+  <main class="app">
+    <section class="table">
+      <div class="wheel-area">
+        <div class="wheel" id="wheel">
+          <div class="pointer">▲</div>
+        </div>
+        <button id="spinBtn" class="primary">Крутить — Высшая Школа Наеба</button>
+      </div>
+
+      <div class="controls">
+        <div class="balance">
+          Баланс — Высшая Школа Наеба: <span id="balance">10</span> студак
+        </div>
+        <div class="chips">
+          <span>Фишки — Высшая Школа Наеба:</span>
+          <button class="chip" data-value="1">1</button>
+          <button class="chip" data-value="2">2</button>
+          <button class="chip" data-value="5">5</button>
+          <button class="chip" data-value="10">10</button>
+        </div>
+        <div class="selected-chip">
+          Выбрано — Высшая Школа Наеба: <span id="selectedChip">1 студак</span>
+        </div>
+        <div class="sound">
+          <button id="toggleSound" class="secondary">Выключить звук — Высшая Школа Наеба</button>
+        </div>
+        <div class="topup">
+          <button id="add10" class="secondary">Пополнить 10 студаков — Высшая Школа Наеба</button>
+          <button id="add11" class="secondary">Пополнить 11 студаков — Высшая Школа Наеба</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="betting">
+      <h2>Ставки — Высшая Школа Наеба</h2>
+      <div id="betGrid" class="bet-grid"></div>
+      <div class="outside-bets">
+        <button class="bet-cell outside" data-bet="red">Красное</button>
+        <button class="bet-cell outside" data-bet="blue">Тёмно-синее</button>
+        <button class="bet-cell outside" data-bet="white">Белое</button>
+        <button class="bet-cell outside" data-bet="even">Чётное</button>
+        <button class="bet-cell outside" data-bet="odd">Нечётное</button>
+        <button class="bet-cell outside" data-bet="low">1-18</button>
+        <button class="bet-cell outside" data-bet="high">19-36</button>
+      </div>
+      <div class="actions">
+        <button id="clearBets" class="secondary">Сбросить ставки — Высшая Школа Наеба</button>
+        <button id="quickRed" class="secondary">Всё на красное — Высшая Школа Наеба</button>
+        <button id="quickBlue" class="secondary">Всё на тёмно-синее — Высшая Школа Наеба</button>
+        <button id="quickWhite" class="secondary">Всё на белое — Высшая Школа Наеба</button>
+        <button id="repeatBets" class="secondary">Повторить ставку — Высшая Школа Наеба</button>
+      </div>
+      <div class="log" id="log"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    Высшая Школа Наеба — демо-версия. Играйте ответственно.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

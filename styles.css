@@ -1,0 +1,175 @@
+:root {
+  --bg: #0b1020;
+  --panel: #111935;
+  --text: #ffffff;
+  --muted: #bac7e6;
+  --primary: #e32727;
+  --danger: #e32727;
+  --gold: #ffffff;
+  --red: #e32727;
+  --blue: #132a7a;
+  --white: #f5f7ff;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  background: radial-gradient(1200px 600px at 50% -10%, #152033, var(--bg));
+  color: var(--text);
+}
+
+.dim-overlay::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.bright-overlay::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.35);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.app-header, .app-footer {
+  padding: 16px 20px;
+  background: rgba(0,0,0,0.35);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.app-footer { border-top: 1px solid rgba(255,255,255,0.06); border-bottom: none; }
+.app-header h1 { margin: 0; font-size: 22px; }
+
+.app {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.table, .betting {
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.wheel-area { display: grid; place-items: center; gap: 12px; }
+.wheel {
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--white) 0deg 9.73deg,
+    var(--blue) 9.73deg 19.46deg,
+    var(--red) 19.46deg 29.19deg,
+    var(--blue) 20deg 30deg,
+    var(--red) 30deg 40deg,
+    var(--blue) 40deg 50deg,
+    var(--red) 50deg 60deg,
+    var(--blue) 60deg 70deg,
+    var(--red) 70deg 80deg,
+    var(--blue) 80deg 90deg,
+    var(--red) 90deg 100deg,
+    var(--blue) 100deg 110deg,
+    var(--red) 110deg 120deg,
+    var(--blue) 120deg 130deg,
+    var(--red) 130deg 140deg,
+    var(--blue) 140deg 150deg,
+    var(--red) 150deg 160deg,
+    var(--blue) 160deg 170deg,
+    var(--red) 170deg 180deg,
+    var(--blue) 180deg 190deg,
+    var(--red) 190deg 200deg,
+    var(--blue) 200deg 210deg,
+    var(--red) 210deg 220deg,
+    var(--blue) 220deg 230deg,
+    var(--red) 230deg 240deg,
+    var(--blue) 240deg 250deg,
+    var(--red) 250deg 260deg,
+    var(--blue) 260deg 270deg,
+    var(--red) 270deg 280deg,
+    var(--blue) 280deg 290deg,
+    var(--red) 290deg 300deg,
+    var(--blue) 300deg 310deg,
+    var(--red) 310deg 320deg,
+    var(--blue) 320deg 330deg,
+    var(--red) 330deg 340deg,
+    var(--blue) 340deg 350deg,
+    var(--red) 350deg 360deg
+  );
+  border: 10px solid #0a0a0a;
+  position: relative;
+  display: grid;
+  place-items: center;
+  transition: transform 5s cubic-bezier(.17,.67,.25,1.2);
+}
+.wheel .pointer {
+  position: absolute;
+  top: -22px;
+  color: var(--white);
+  font-size: 22px;
+  text-shadow: 0 0 8px rgba(244,196,48,0.7);
+}
+
+.primary, .secondary, .chip, .bet-cell {
+  background: #1f2a3a;
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+.primary { background: linear-gradient(180deg, #e73b3b, #c93030); border-color: rgba(0,0,0,0.2); }
+.secondary { background: #2a3446; }
+.primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.controls { display: grid; gap: 8px; }
+.chips { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.chip.active { outline: 2px solid var(--white); }
+
+.bet-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(40px, 1fr));
+  gap: 6px;
+}
+.bet-cell {
+  text-align: center;
+  padding: 10px 6px;
+  background: #172031;
+.bet-cell.number { background: #0f1e4a; }
+.bet-cell.red { background: var(--red); }
+.bet-cell.blue { background: var(--blue); }
+.bet-cell.zero { background: var(--white); color: #0b1020; font-weight: 700; }
+.bet-cell.outside { grid-column: span 2; }
+.bet-cell .amount { display: block; color: var(--gold); font-weight: 700; margin-top: 4px; }
+
+.outside-bets { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 10px; }
+.actions { margin-top: 12px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.log {
+  margin-top: 12px;
+  background: #0f1624;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  padding: 10px;
+  max-height: 160px;
+  overflow: auto;
+  font-size: 14px;
+}
+
+@media (max-width: 980px) {
+  .app { grid-template-columns: 1fr; }
+  .wheel { width: 300px; height: 300px; }
+}
+

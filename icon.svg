@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#132a7a"/>
+      <stop offset="100%" stop-color="#0b1020"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="32" fill="url(#g1)"/>
+  <g transform="translate(128,128)">
+    <circle r="92" fill="none" stroke="#ffffff" stroke-width="12" opacity="0.35"/>
+    <path d="M0,-88 A88,88 0 0 1 86,-18 L0,0 Z" fill="#e32727"/>
+    <path d="M86,-18 A88,88 0 0 1 53,70 L0,0 Z" fill="#132a7a"/>
+    <path d="M53,70 A88,88 0 0 1 -30,83 L0,0 Z" fill="#ffffff"/>
+    <path d="M-30,83 A88,88 0 0 1 -86,-18 L0,0 Z" fill="#132a7a"/>
+    <path d="M-86,-18 A88,88 0 0 1 0,-88 L0,0 Z" fill="#e32727"/>
+    <circle r="10" fill="#ffffff"/>
+  </g>
+  <text x="128" y="232" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#ffffff">ВШН</text>
+ </svg>
+
